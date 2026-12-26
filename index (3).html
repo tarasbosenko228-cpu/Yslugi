@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fa">
+<title>Mr.Taras — Соседский консьерж</title>
+<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--text:#20232b;--muted:#9299a5;--blue:#2787f5;--green:#32b76c;--line:#edf0f4;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:105px;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit}button{border:0;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2787f544;outline-offset:2px}
+.app{max-width:560px;margin:auto;padding:16px 16px 25px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{min-width:0}.logo{font-size:21px;font-weight:850;letter-spacing:-.7px;white-space:nowrap}.logo span{color:var(--blue)}.tagline{font-size:11px;color:var(--muted);margin-top:1px}
+.address-btn{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:12px;font-weight:700;color:#414957;max-width:53%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wallet{background:#fff;border-radius:var(--radius);padding:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;box-shadow:0 3px 15px #20232b06}
+.wallet-label{font-size:12px;color:var(--muted);margin-bottom:5px}.wallet-value{font-size:25px;font-weight:850;letter-spacing:-1px}
+.primary{background:var(--blue);color:#fff;border-radius:12px;padding:11px 16px;font-weight:750;font-size:13px}.primary:active,.full:active{transform:scale(.985)}
+.section-title{font-size:18px;font-weight:850;margin:22px 0 12px;letter-spacing:-.4px}
+.wave-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wave{background:#fff;border:1.5px solid transparent;border-radius:15px;padding:12px 6px;text-align:center;color:#68717e;font-size:12px;font-weight:750;line-height:1.5}
+.wave small{display:block;color:#a0a6b0;font-size:10px;font-weight:500}.wave.active{border-color:var(--blue);background:#edf6ff;color:var(--blue)}
+.notice{font-size:11px;color:var(--muted);margin:9px 2px;line-height:1.5}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}
+.cat{flex-shrink:0;background:#fff;color:#707887;border-radius:20px;padding:10px 15px;font-size:12px;font-weight:700}.cat.active{background:#202b3c;color:#fff}
+.products{display:grid;gap:10px}
+.product{background:#fff;border-radius:17px;padding:14px;display:flex;gap:12px;align-items:center;min-height:91px}
+.product-icon{width:47px;height:47px;background:#f2f6fb;border-radius:15px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.product-info{flex:1;min-width:0}.product-name{font-size:14px;font-weight:750;line-height:1.35}.product-desc{font-size:11px;color:var(--muted);line-height:1.4;margin-top:4px}.product-price{font-size:14px;font-weight:850;margin-top:7px}
+.counter{display:flex;align-items:center;gap:9px;flex-shrink:0}.counter button,.add{width:32px;height:32px;border-radius:11px;background:#edf5ff;color:var(--blue);font-size:21px;font-weight:600;display:grid;place-items:center}.add{font-size:23px}
+.plans{background:#fff;border-radius:18px;padding:15px;margin-bottom:12px}.plans-head{font-size:14px;font-weight:850}.plans-note{font-size:11px;color:var(--muted);margin:4px 0 11px}.plan-list{display:grid;gap:8px}.plan{border:1px solid var(--line);border-radius:13px;padding:11px;display:flex;align-items:center;gap:10px}.plan-info{flex:1;min-width:0}.plan-name{font-size:12px;font-weight:800}.plan-desc{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}.plan-price{font-size:14px;font-weight:850;white-space:nowrap}.plan-price small{display:block;font-size:10px;color:var(--muted);font-weight:500;text-align:right}
+.weight-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);width:100%}.switch{display:flex;gap:4px;background:#f3f5f8;padding:3px;border-radius:10px}.switch button{flex:1;background:transparent;color:#697483;border-radius:8px;padding:7px 4px;font-size:10px;font-weight:750}.switch button.active{background:#fff;color:var(--blue);box-shadow:0 1px 5px #20232b12}.weight-row{display:flex;align-items:center;gap:9px;margin-top:9px}.weight-row span{font-size:11px;color:var(--muted);flex:1}.weight-row strong{font-size:13px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:10px 15px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+.nav-inner{width:100%;max-width:530px;display:grid;grid-template-columns:1fr 1fr}.nav-item{background:none;color:#9299a5;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px}.nav-item span{font-size:21px}.nav-item.active{color:var(--blue)}
+.cart-float{position:fixed;bottom:83px;left:16px;right:16px;max-width:528px;margin:auto;background:#202b3c;color:#fff;border-radius:17px;padding:15px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:4;box-shadow:0 6px 25px #20232b30}.cart-float.show{display:flex}.cart-text{font-weight:800;font-size:14px}.cart-sub{font-size:11px;color:#c3ccd9;margin-top:3px}.cart-arrow{font-size:21px}
+.hidden{display:none!important}.overlay{position:fixed;inset:0;background:#10182777;z-index:10;display:none;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
+.modal{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;border-radius:24px 24px 0 0;padding:20px 17px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;animation:slide .22s ease}
+@keyframes slide{from{transform:translateY(50px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:20px;margin:0}.close{background:#e9edf3;border-radius:50%;width:32px;height:32px;font-size:20px;color:#68717e}
+.field{margin:13px 0}.field label{font-size:12px;font-weight:750;display:block;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid #e6e9ef;border-radius:12px;background:#fff;padding:13px;outline:none;font-size:14px;color:var(--text)}.field textarea{resize:vertical;min-height:70px}.field input:focus,.field textarea:focus{border-color:var(--blue)}
+.address-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.address-grid .field{margin:5px 0}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-row-name{font-size:13px;font-weight:700;flex:1}.cart-row-price{font-size:13px;font-weight:800;white-space:nowrap}
+.total{display:flex;justify-content:space-between;font-size:17px;font-weight:850;padding:17px 0}
+.payment{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px;margin:9px 0;display:flex;align-items:flex-start;gap:10px;cursor:pointer}.payment.active{border-color:var(--blue);background:#f0f7ff}.payment input{accent-color:var(--blue);margin-top:3px}.payment strong{font-size:13px;display:block}.payment small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}.payment-detail{display:none;padding:0 10px 5px}.payment-detail.show{display:block}
+.full{width:100%;padding:16px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;font-weight:800;margin-top:12px}.full:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#eaf3ff;color:var(--blue);border-radius:11px;padding:10px 12px;font-size:12px;font-weight:750}
+.orders-empty{text-align:center;background:#fff;border-radius:18px;padding:35px 20px;color:var(--muted);font-size:13px}.order-card{background:#fff;border-radius:17px;padding:16px;margin-bottom:12px}.order-top{display:flex;justify-content:space-between;gap:8px}.order-id{font-size:13px;font-weight:800}.status{background:#fff4dc;color:#ad7920;padding:6px 9px;border-radius:9px;font-size:10px;font-weight:800;white-space:nowrap}.status.done{background:#e5f8eb;color:#29884a}.order-items{font-size:12px;color:#737c89;line-height:1.7;margin-top:10px}.order-total{font-weight:850;font-size:14px;margin-top:10px}.report{margin-top:12px;background:#f1f8f2;border-radius:12px;padding:12px;font-size:12px;color:#29884a}
+.success{text-align:center;padding:30px 10px}.success-icon{width:76px;height:76px;border-radius:50%;background:#e5f8eb;color:var(--green);font-size:39px;display:grid;place-items:center;margin:0 auto 20px}.success h2{font-size:22px;margin:0 0 10px}.success p{color:var(--muted);font-size:13px;line-height:1.6}
+.profile-card{background:#fff;border-radius:17px;padding:15px;margin-bottom:10px;display:flex;align-items:center;gap:12px}.profile-icon{width:42px;height:42px;border-radius:13px;background:#f2f6fb;display:grid;place-items:center;font-size:21px}.profile-info{flex:1}.profile-name{font-size:13px;font-weight:800}.profile-desc{font-size:11px;color:var(--muted);margin-top:3px}.upload{background:#fff;border:1px dashed #d9e0e8;border-radius:12px;padding:12px;font-size:12px;color:#647181}.upload input{display:block;margin-top:8px;max-width:100%;font-size:11px}.preview{display:none;max-width:100%;max-height:140px;border-radius:10px;margin-top:8px}
+.toast{position:fixed;z-index:30;bottom:100px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#202b3c;color:#fff;border-radius:12px;padding:10px 14px;font-size:12px;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){.overlay{align-items:center}.modal{border-radius:24px;max-height:85dvh}.cart-float{bottom:86px}}
+@media(max-width:370px){.app{padding-left:12px;padding-right:12px}.wave{font-size:11px}.address-btn{font-size:11px;padding:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+ <div class="brand"><div class="logo">Mr.<span>Taras</span></div><div class="tagline">Соседский консьерж</div></div>
+ <button class="address-btn" onclick="openAddress()">📍 <span id="addressShort">Указать адрес</span></button>
+</header>
+
+<section class="wallet">
+ <div><div class="wallet-label">Ваш внутренний кошелёк</div><div class="wallet-value" id="balance">0 ₽</div></div>
+ <button class="primary" onclick="openTopup()">＋ Пополнить</button>
+</section>
+
+<main id="catalogPage">
+ <div class="section-title">Когда удобно?</div>
+ <div class="wave-list">
+  <button class="wave active" data-wave="Утро (07:30–09:30)" onclick="setWave(this)">☀️ Утро<small>07:30–09:30</small></button>
+  <button class="wave" data-wave="День (12:00–16:00)" onclick="setWave(this)">🕒 День<small>12:00–16:00</small></button>
+  <button class="wave" data-wave="Вечер (18:30–21:00)" onclick="setWave(this)">🌙 Вечер<small>18:30–21:00</small></button>
+ </div>
+ <div class="notice">Выберите удобную волну обхода. Оплата только за заказанные услуги.</div>
+ <div class="section-title">Что нужно сделать?</div>
+ <div class="categories" id="categories"></div>
+ <div id="products"></div>
+</main>
+
+<main id="ordersPage" class="hidden">
+ <div class="section-title">Мои заказы</div>
+ <div class="plans" style="margin-bottom:14px"><div class="plans-head">Начислено в квитанцию ЖК за текущий месяц</div><div class="wallet-value" id="receiptSum" style="font-size:20px;color:var(--blue);margin-top:5px">0 ₽ из 1500 ₽</div></div>
+ <div id="ordersList"></div>
+</main>
+
+<main id="profilePage" class="hidden">
+ <div class="section-title">Мой профиль</div>
+ <div class="wallet"><div><div class="wallet-label">Баланс кошелька</div><div class="wallet-value" id="profileBalance">0 ₽</div></div><button class="primary" onclick="openTopup()">＋ Пополнить</button></div>
+ <div class="profile-card" onclick="openAddress()" style="cursor:pointer"><div class="profile-icon">🏠</div><div class="profile-info"><div class="profile-name">Мой адрес</div><div class="profile-desc" id="profileAddress">Не указан</div></div><div>›</div></div>
+ <div class="profile-card"><div class="profile-icon">♻️</div><div class="profile-info"><div class="profile-name">Абонемент на вынос мусора</div><div class="profile-desc" id="profilePasses">Остаток: 0 выносов</div></div></div>
+ <div class="profile-card"><div class="profile-icon">💳</div><div class="profile-info"><div class="profile-name">Оплата по факту</div><div class="profile-desc">Без абонентской платы и подписок</div></div></div>
+</main>
+</div>
+
+<div class="cart-float" id="cartFloat" onclick="openCart()"><div><div class="cart-text" id="cartText">Корзина: 0 услуг</div><div class="cart-sub" id="cartSub">Перейти к оформлению</div></div><div class="cart-arrow">→</div></div>
+<nav class="bottom-nav"><div class="nav-inner">
+ <button class="nav-item active" onclick="navigate('catalog',this)"><span>⌂</span>Услуги</button>
+ <button class="nav-item" onclick="navigate('orders',this)"><span>▤</span>Мои заказы</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="addressModal" onclick="outsideClose(event,'addressModal')"><div class="modal">
+ <div class="modal-head"><h2>Ваш адрес</h2><button class="close" onclick="closeModal('addressModal')">×</button></div>
+ <div class="address-grid">
+  <div class="field"><label>Корпус</label><input id="building" placeholder="Например, 2"></div>
+  <div class="field"><label>Парадная</label><input id="entrance" placeholder="Например, 3"></div>
+  <div class="field"><label>Этаж</label><input id="floor" placeholder="Например, 7" inputmode="numeric"></div>
+  <div class="field"><label>Квартира</label><input id="apartment" placeholder="Например, 125" inputmode="numeric"></div>
+  <div class="field"><label>Госномер авто</label><input id="car" placeholder="А123АА"></div>
+  <div class="field"><label>Цвет авто</label><input id="carColor" placeholder="Белый"></div>
+ </div>
+ <button class="full" onclick="saveAddress()">Сохранить адрес</button>
+</div></div>
+
+<div class="overlay" id="cartModal" onclick="outsideClose(event,'cartModal')"><div class="modal">
+ <div class="modal-head"><h2>Оформление заказа</h2><button class="close" onclick="closeModal('cartModal')">×</button></div>
+ <div id="cartItems"></div><div class="total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+ <div class="field"><label>Комментарий к заказу</label><textarea id="comment" placeholder="Код домофона, марка авто, код получения из ПВЗ..."></textarea></div>
+ <label class="upload">Скриншот штрих-кода / заказа ПВЗ<input type="file" id="barcode" accept="image/*" onchange="previewBarcode(event)"></label><img id="barcodePreview" class="preview" alt="Превью вложения">
+ <div class="section-title" style="margin-top:22px">Способ оплаты</div>
+ <label class="payment active" onclick="selectPayment('online')"><input type="radio" name="payment" value="online" checked><div><strong>Оплата сразу по СБП / Картой</strong><small>Платёж в демонстрационном режиме</small></div></label>
+ <label class="payment" onclick="selectPayment('wallet')"><input type="radio" name="payment" value="wallet"><div><strong>Списать с внутреннего кошелька</strong><small id="walletHint">Баланс: 0 ₽</small></div></label>
+ <div class="payment-detail" id="walletDetail"></div>
+ <label class="payment" onclick="selectPayment('invoice')"><input type="radio" name="payment" value="invoice"><div><strong>Включить в общую квитанцию ЖК</strong><small>Постоплата. Лимит 1 500 ₽ в месяц</small></div></label>
+ <div class="payment-detail" id="invoiceDetail"><div class="field"><label>Номер лицевого счёта *</label><input id="account" placeholder="Введите лицевой счёт"></div><div id="invoiceHint" class="notice"></div></div>
+ <div id="passPayment"></div>
+ <button class="full" id="confirmBtn" onclick="confirmOrder()">Подтвердить заказ · 0 ₽</button>
+ <div class="notice">Оформляя заказ, вы подтверждаете согласие на выполнение выбранных услуг.</div>
+</div></div>
+
+<div class="overlay" id="successModal"><div class="modal"><div class="success">
+ <div class="success-icon">✓</div><h2>Заказ принят!</h2><p id="successText">Ваш заказ добавлен в очередь на обход.</p><button class="full" onclick="closeSuccess()">Отлично!</button>
+</div></div></div>
+
+<div class="overlay" id="topupModal" onclick="outsideClose(event,'topupModal')"><div class="modal">
+ <div class="modal-head"><h2>Пополнение кошелька</h2><button class="close" onclick="closeModal('topupModal')">×</button></div>
+ <div class="plans" style="margin:0"><div class="plans-head">Выберите сумму пополнения</div><div class="plan-list" style="margin-top:10px">
+  <div class="plan"><div class="plan-info"><div class="plan-name">Быстрое пополнение</div><div class="plan-desc">300 ₽</div></div><button class="primary" onclick="topUp(300)">＋ 300 ₽</button></div>
+  <div class="plan"><div class="plan-info"><div class="plan-name">Популярный выбор</div><div class="plan-desc">500 ₽</div></div><button class="primary" onclick="topUp(500)">＋ 500 ₽</button></div>
+  <div class="plan"><div class="plan-info"><div class="plan-name">С запасом</div><div class="plan-desc">1 000 ₽</div></div><button class="primary" onclick="topUp(1000)">＋ 1 000 ₽</button></div>
+ </div></div><div class="notice">Демонстрационный режим: реальная банковская транзакция не выполняется.</div>
+</div></div>
+
+<div class="overlay" id="reportModal" onclick="outsideClose(event,'reportModal')"><div class="modal">
+ <div class="modal-head"><h2>Фотоотчёт мастера</h2><button class="close" onclick="closeModal('reportModal')">×</button></div>
+ <div class="success" style="padding:18px 8px"><div class="success-icon">📸</div><h2>Работа выполнена!</h2><p>Демонстрационный фотоотчёт Mr.Taras. В реальном приложении здесь будет фотография с объекта.</p><button class="full" onclick="closeModal('reportModal')">Отлично!</button></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const STORE='mrtaras_simple_v2';
+const categories=['Быт и подъезд','Посылки и аптека','Авто во дворе','Дом и питомцы','Аренда до двери'];
+const services=[
+{id:'waste',cat:0,name:'Вынос бытового мусора',desc:'До 2 пакетов от двери, фотоотчёт',price:39,icon:'🗑️'},
+{id:'parcel',cat:1,name:'Доставка из ПВЗ',desc:'Ozon / WB / Яндекс, до 10 кг',price:59,icon:'📦',barcode:true},
+{id:'return',cat:1,name:'Возврат товара в ПВЗ',desc:'Вернём товар в пункт выдачи',price:69,icon:'↩️',barcode:true},
+{id:'pharmacy',cat:1,name:'Доставка из аптеки до двери',desc:'Безрецептурные товары',price:79,icon:'💊'},
+{id:'snow',cat:2,name:'Экспресс-очистка авто от снега',desc:'Утром, с фотоотчётом',price:109,icon:'🚗'},
+{id:'battery',cat:2,name:'Запуск АКБ бустером / подкачка шин',desc:'Помощь с аккумулятором или шинами',price:159,icon:'🔋'},
+{id:'bulb',cat:3,name:'Замена лампочки',desc:'Небольшая помощь по дому',price:69,icon:'💡'},
+{id:'dog',cat:3,name:'Экспресс-выгул собаки',desc:'20 минут на территории ЖК',price:199,icon:'🐕'},
+{id:'wd40',cat:4,name:'Баллончик WD-40',desc:'На 1 час / при работнике',price:49,icon:'🧴'},
+{id:'tools',cat:4,name:'Набор отвёрток и рулетка',desc:'Аренда до двери на 2 часа',price:69,icon:'🪛'},
+{id:'ladder',cat:4,name:'Стремянка',desc:'Аренда до двери на 2 часа',price:119,icon:'🪜'},
+{id:'drill',cat:4,name:'Шуруповёрт с битами',desc:'Аренда до двери на 2 часа',price:149,icon:'🔧'}
+];
+const plans=[
+{id:'pass10',name:'Набор 10 выносов',desc:'Без срока сгорания · 33 ₽ за раз',count:10,price:330},
+{id:'pass15',name:'Через день',desc:'15 выносов в месяц · 30 ₽ за раз',count:15,price:450},
+{id:'pass30',name:'Каждый день',desc:'30 выносов в месяц · 26 ₽ за раз',count:30,price:790}
+];
+const defaults={address:{},wallet:0,passes:0,orders:[],receiptUsed:0,month:new Date().toISOString().slice(0,7),wave:'Утро (07:30–09:30)'};
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){return {...defaults}}}
+let state=load(),cart={},category=0,payment='online',heavyWeight=10,heavyDirection='Донести до квартиры',barcodeData='';
+const money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+function persist(){localStorage.setItem(STORE,JSON.stringify(state));renderHeader()}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function renderHeader(){
+ $('balance').textContent=money(state.wallet);$('profileBalance').textContent=money(state.wallet);
+ $('profilePasses').textContent='Остаток: '+state.passes+' выносов';
+ const a=state.address||{},short=a.apartment?`${a.building||'—'} корп. · ${a.entrance||'—'} пар. · кв. ${a.apartment}`:'Указать адрес';
+ $('addressShort').textContent=short;
+ $('profileAddress').textContent=a.apartment?`Корпус ${a.building||'—'}, парадная ${a.entrance||'—'}, кв. ${a.apartment}`:'Не указан';
+}
+function renderCategories(){$('categories').innerHTML=categories.map((x,i)=>`<button class="cat ${i===category?'active':''}" onclick="chooseCategory(${i})">${x}</button>`).join('')}
+function chooseCategory(i){category=i;renderCategories();renderProducts()}
+function cartCount(){return Object.values(cart).reduce((a,x)=>a+x.qty,0)}
+function cartSum(){return Object.values(cart).reduce((a,x)=>a+x.price*x.qty,0)}
+function updateCart(){const n=cartCount();$('cartFloat').classList.toggle('show',n>0&&$('catalogPage').classList.contains('active'));$('cartText').textContent=`Корзина: ${n} ${n===1?'услуга':'услуг'}`;$('cartSub').textContent=money(cartSum())+' · Перейти к оформлению'}
+function addItem(key,item){if(cart[key])cart[key].qty++;else cart[key]={...item,key,qty:1};renderProducts();updateCart()}
+function changeQty(key,d){if(!cart[key])return;cart[key].qty+=d;if(cart[key].qty<=0)delete cart[key];renderProducts();updateCart();if($('cartModal').classList.contains('show'))renderCart()}
+function productCard(p){const q=cart[p.id]?.qty||0;return `<article class="product"><div class="product-icon">${p.icon}</div><div class="product-info"><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-price">${money(p.price)}</div></div>${q?`<div class="counter"><button onclick="changeQty('${p.id}',-1)">−</button><b>${q}</b><button onclick="changeQty('${p.id}',1)">+</button></div>`:`<button class="add" aria-label="Добавить" onclick="addService('${p.id}')">+</button>`}</article>`}
+function renderProducts(){
+ const idx=category;let html='';
+ if(idx===0){
+  html+=`<section class="plans"><div class="plans-head">Абонементы на вынос мусора</div><div class="plans-note">Выгоднее, чем 39 ₽ за раз. Выносы списываются по кнопке.</div><div class="plan-list">${plans.map(p=>`<div class="plan"><div class="plan-info"><div class="plan-name">${p.name}</div><div class="plan-desc">${p.count} выносов · ${p.desc}</div></div><div class="plan-price">${money(p.price)}<small>${p.count} шт.</small></div><button class="primary" onclick="addPlan('${p.id}')">В корзину</button></div>`).join('')}</div></section>`;
+ }
+ html+=`<div class="products">${services.filter(p=>p.cat===idx).map(productCard).join('')}${idx===0?`<article class="product" style="align-items:flex-start"><div class="product-icon">💪</div><div class="product-info"><div class="product-name">Помощь с тяжестями</div><div class="product-desc">Вода, пакеты, коробки. 59 ₽ до 10 кг, далее +30 ₽ за каждые следующие 10 кг.</div><div class="weight-panel"><div class="switch"><button class="${heavyDirection==='Донести до квартиры'?'active':''}" onclick="setHeavyDirection('Донести до квартиры')">Донести до квартиры</button><button class="${heavyDirection==='Вынести из дома'?'active':''}" onclick="setHeavyDirection('Вынести из дома')">Вынести из дома</button></div><div class="weight-row"><span>Вес</span><button class="add" onclick="setWeight(-10)">−</button><strong>${heavyWeight} кг</strong><button class="add" onclick="setWeight(10)">+</button><strong>${money(59+Math.max(0,heavyWeight/10-1)*30)}</strong></div><button class="primary" style="width:100%;margin-top:10px" onclick="addHeavy()">Добавить</button></div></div></article>`:''}</div>`;
+ $('products').innerHTML=html;updateCart();
+}
+window.addService=id=>{const p=services.find(x=>x.id===id);addItem(id,{id:p.id,name:p.name,price:p.price,icon:p.icon,barcode:p.barcode||false})};
+window.addPlan=id=>{const p=plans.find(x=>x.id===id);addItem(id,{id:p.id,name:p.name,price:p.price,passCount:p.count})};
+window.setHeavyDirection=d=>{heavyDirection=d;renderProducts()};
+window.setWeight=d=>{heavyWeight=Math.max(10,heavyWeight+d);renderProducts()};
+window.addHeavy=()=>{const price=59+Math.max(0,heavyWeight/10-1)*30,key='heavy_'+heavyDirection+'_'+heavyWeight;addItem(key,{id:'heavy',name:`Помощь с тяжестями — ${heavyDirection}, ${heavyWeight} кг`,price})};
+function openAddress(){const a=state.address||{};[['building','building'],['entrance','entrance'],['floor','floor'],['apartment','apartment'],['car','car'],['carColor','carColor']].forEach(([id,k])=>$(id).value=a[k]||'');openModal('addressModal')}
+function saveAddress(){state.address={};['building','entrance','floor','apartment','car','carColor'].forEach(k=>state.address[k]=$(k).value.trim());persist();closeModal('addressModal');toast('Адрес сохранён')}
+window.openAddress=openAddress;
+function setWave(el){document.querySelectorAll('.wave').forEach(x=>x.classList.remove('active'));el.classList.add('active');state.wave=el.dataset.wave;persist()}
+function navigate(page,el){['catalog','orders','profile'].forEach(p=>{$(p+'Page').classList.toggle('hidden',p!==page);$(p+'Page').classList.toggle('active',p===page)});document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));el.classList.add('active');$('cartFloat').classList.toggle('show',page==='catalog'&&cartCount()>0);if(page==='orders')renderOrders();if(page==='profile')renderHeader();window.scrollTo({top:0,behavior:'smooth'})}
+window.navigate=navigate;
+function openModal(id){$(id).classList.add('show')}window.closeModal=id=>$(id).classList.remove('show');
+window.outsideClose=(e,id)=>{if(e.target.id===id)closeModal(id)};
+function openTopup(){openModal('topupModal')}window.openTopup=openTopup;
+window.topUp=n=>{state.wallet+=n;persist();closeModal('topupModal');if($('cartModal').classList.contains('show'))renderCart();toast('Баланс пополнен на '+money(n))};
+function wasteCount(){return Object.values(cart).filter(x=>x.id==='waste').reduce((n,x)=>n+x.qty,0)}
+function passSelected(){return $('usePass')?.checked?wasteCount():0}
+function amountDue(){return Math.max(0,cartSum()-passSelected()*39)}
+function openCart(){if(!cartCount())return;payment='online';barcodeData='';$('comment').value='';$('account').value='';$('barcode').value='';$('barcodePreview').style.display='none';selectPayment('online');renderCart();openModal('cartModal')}
+window.openCart=openCart;
+function renderCart(){
+ $('cartItems').innerHTML=Object.values(cart).map(x=>`<div class="cart-row"><div class="cart-row-name">${x.name}<div class="product-desc">${money(x.price)} / шт.</div></div><div class="counter"><button onclick="changeQty('${x.key}',-1)">−</button><b>${x.qty}</b><button onclick="changeQty('${x.key}',1)">+</button></div><div class="cart-row-price">${money(x.price*x.qty)}</div></div>`).join('');
+ const waste=wasteCount(),hasPass=waste>0&&state.passes>=waste;
+ $('passPayment').innerHTML=hasPass?`<label class="payment"><input type="checkbox" id="usePass" onchange="renderCart()"><div><strong>Списать из абонемента на мусор (осталось: ${state.passes} выносов) — 0 ₽</strong><small>Стоимость ${waste} выноса(ов) будет обнулена. Остальные услуги оплачиваются выбранным способом.</small></div></label>`:'';
+ const used=passSelected(),due=Math.max(0,cartSum()-used*39);
+ $('cartTotal').textContent=money(due);$('walletHint').textContent='Баланс: '+money(state.wallet);
+ $('walletDetail').innerHTML=state.wallet<due?`<div class="notice">Не хватает ${money(due-state.wallet)}. <button class="secondary" onclick="closeModal('cartModal');openTopup()">Пополнить кошелёк</button></div>`:`<div class="notice">Средств достаточно для оплаты.</div>`;
+ const available=state.receiptUsed+due<=1500;$('invoiceHint').textContent=`Уже начислено: ${money(state.receiptUsed)}. ${available?'Доступно ещё '+money(1500-state.receiptUsed):'Месячный лимит исчерпан.'}`;
+ $('confirmBtn').textContent='Подтвердить заказ · '+money(due);
+ $('confirmBtn').disabled=(payment==='wallet'&&state.wallet<due)||(payment==='invoice'&&!available);
+}
+window.selectPayment=p=>{payment=p;document.querySelectorAll('.payment').forEach(el=>{const r=el.querySelector('input[type=radio]');if(r){r.checked=r.value===p;el.classList.toggle('active',r.value===p)}});$('invoiceDetail').classList.toggle('show',p==='invoice');$('walletDetail').classList.toggle('show',p==='wallet');if($('cartModal').classList.contains('show'))renderCart()};
+window.previewBarcode=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Выберите изображение');return}const reader=new FileReader();reader.onload=()=>{barcodeData=reader.result;$('barcodePreview').src=barcodeData;$('barcodePreview').style.display='block'};reader.readAsDataURL(f)};
+window.confirmOrder=()=>{
+ const a=state.address||{};if(!a.apartment){closeModal('cartModal');openAddress();toast('Укажите квартиру для оформления');return}
+ const due=amountDue(),used=passSelected();
+ if(payment==='wallet'&&state.wallet<due){toast('Недостаточно средств в кошельке');return}
+ if(payment==='invoice'&&!$('account').value.trim()){toast('Укажите номер лицевого счёта');$('account').focus();return}
+ if(payment==='invoice'&&state.receiptUsed+due>1500){toast('Превышен лимит квитанции 1 500 ₽');return}
+ if(payment==='wallet')state.wallet-=due;
+ if(payment==='invoice')state.receiptUsed+=due;
+ const passAdd=Object.values(cart).reduce((n,x)=>n+(x.passCount||0)*x.qty,0);
+ state.passes+=passAdd;if(used)state.passes=Math.max(0,state.passes-used);
+ const payLabel={online:'СБП / Карта (демо)',wallet:'Внутренний кошелёк',invoice:'Квитанция ЖК (постоплата)'};
+ const order={id:Date.now().toString().slice(-7),date:new Date().toLocaleString('ru-RU'),wave:state.wave,total:due,items:Object.values(cart).map(x=>({name:x.name,qty:x.qty,price:x.price})),payment:payLabel[payment]+(used?` + абонемент (${used})`:''),status:'В очереди на обход',comment:$('comment').value.trim(),account:payment==='invoice'?$('account').value.trim():'',barcode:barcodeData,report:false};
+ state.orders.unshift(order);cart={};persist();renderProducts();renderOrders();closeModal('cartModal');$('successText').textContent='Заказ №'+order.id+' добавлен в очередь на обход. Мастер Mr.Taras выполнит его в выбранное окно.';openModal('successModal');
+};
+function closeSuccess(){closeModal('successModal');navigate('orders',document.querySelectorAll('.nav-item')[1])}window.closeSuccess=closeSuccess;
+function renderOrders(){
+ $('receiptSum').textContent=money(state.receiptUsed)+' из 1500 ₽';
+ if(!state.orders.length){$('ordersList').innerHTML='<div class="orders-empty"><div style="font-size:35px;margin-bottom:12px">🧾</div>Здесь появятся ваши заказы.<br>Выберите услугу, и мы поможем!</div>';return}
+ $('ordersList').innerHTML=state.orders.map(o=>`<article class="order-card"><div class="order-top"><div class="order-id">Заказ №${o.id}<div class="product-desc">${o.date} · ${o.wave}</div></div><span class="status ${o.status.startsWith('Выполнено')?'done':''}">${o.status}</span></div><div class="order-items">${o.items.map(x=>`${escapeHtml(x.name)} × ${x.qty}`).join('<br>')}</div>${o.comment?`<div class="product-desc" style="margin-top:7px">Комментарий: ${escapeHtml(o.comment)}</div>`:''}<div class="order-total">${money(o.total)} · ${escapeHtml(o.payment)}</div>${o.report?'<div class="report">📸 Фотоотчёт получен. Исполнитель завершил обход.</div><button class="secondary" style="width:100%;margin-top:10px" onclick="openReport()">Посмотреть фотоотчёт</button>':`<button class="secondary" style="width:100%;margin-top:10px" onclick="simulateOrder('${o.id}')">Имитировать выполнение и фотоотчёт</button>`}</article>`).join('');
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.simulateOrder=id=>{const o=state.orders.find(x=>x.id===id);if(!o)return;o.status='Выполнено ✓';o.report=true;o.completedAt=new Date().toLocaleString('ru-RU');persist();renderOrders();openModal('reportModal')};
+window.openReport=()=>openModal('reportModal');
+if(state.month!==new Date().toISOString().slice(0,7)){state.month=new Date().toISOString().slice(0,7);state.receiptUsed=0;persist()}
+document.querySelectorAll('.wave').forEach(b=>b.classList.toggle('active',b.dataset.wave===state.wave));
+renderHeader();renderCategories();renderProducts();renderOrders();
+try{if(window.vkBridge?.send)window.vkBridge.send('VKWebAppInit').catch(()=>{});}catch(e){}
+</script>
+</body>
+</html>
